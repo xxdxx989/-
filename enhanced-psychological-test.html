@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喜欢与爱测评（完整版）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .section h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            min-width: 100px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e9e9e9;
+        }
+
+        .btn-service {
+            background: #4096ff;
+            color: white;
+            border: 1px solid #4096ff;
+        }
+
+        .btn-service:hover {
+            background: #3584e4;
+        }
+
+        .option {
+            margin: 8px 0;
+            padding: 12px 16px;
+            padding-right: 45px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            font-weight: 500;
+        }
+
+        .progress {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .detail-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .score-range {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 15px 0;
+        }
+
+        .expert-tip {
+            border-left: 4px solid #4096ff;
+            padding: 15px 20px;
+            margin: 12px 0;
+            background: #f0f7ff;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .expert-tip:hover {
+            background: #e6f3ff;
+            transform: translateX(3px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page-transition {
+            animation: pageSlide 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pageSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-out-left {
+            animation: slideOutLeft 0.3s ease-in forwards;
+        }
+
+        @keyframes slideOutLeft {
+            to {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* 指数可视化样式 */
+        .score-visualization {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .score-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .score-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 10px;
+            position: relative;
+        }
+
+        .score-circle svg {
+            transform: rotate(-90deg);
+        }
+
+        .score-circle-bg {
+            fill: none;
+            stroke: #e9ecef;
+            stroke-width: 6;
+        }
+
+        .score-circle-progress {
+            fill: none;
+            stroke-width: 6;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .score-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .score-value {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 进度条样式优化 */
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 题目导航 */
+        .question-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e9ecef;
+            margin: 0 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #667eea;
+            transform: scale(1.3);
+        }
+
+        .nav-dot.completed {
+            background: #4096ff;
+        }
+
+        /* 选项选中动画 */
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            font-weight: 500;
+            transform: scale(1);
+        }
+
+        .option.selected::after {
+            content: '✓';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        /* 自动跳转提示 */
+        .auto-advance {
+            text-align: center;
+            color: #667eea;
+            font-size: 13px;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 15px;
+                margin: 5px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .section {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .section h3 {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+            
+            .option {
+                padding: 10px 12px;
+                padding-right: 40px;
+                font-size: 13px;
+                margin: 6px 0;
+            }
+            
+            .btn {
+                font-size: 13px;
+                padding: 8px 16px;
+                min-width: 80px;
+            }
+            
+            .button-group {
+                margin-top: 15px;
+                gap: 6px;
+            }
+            
+            .score-visualization {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .score-item {
+                padding: 10px;
+            }
+            
+            .score-circle {
+                width: 80px;
+                height: 80px;
+                margin: 0 auto 8px;
+            }
+            
+            .score-text {
+                font-size: 16px;
+            }
+            
+            .score-label {
+                font-size: 12px;
+            }
+            
+            .score-value {
+                font-size: 11px;
+            }
+            
+            .nav-dot {
+                width: 6px;
+                height: 6px;
+                margin: 0 2px;
+            }
+
+            .option.selected::after {
+                font-size: 12px;
+                right: 12px;
+            }
+            
+            .auto-advance {
+                font-size: 12px;
+                margin-top: 8px;
+            }
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💕 喜欢与爱测评量表（完整版）</h1>
+            <p>专业的心理测评工具，帮您深入了解情感状态</p>
+        </div>
+        
+        <div class="content">
+            <!-- 说明部分 -->
+            <div id="intro" class="section fade-in">
+                <h3>📋 测评说明</h3>
+                <p>这个专业的心理测评工具将帮您深入了解对特定对象的情感状态。测评包含15道精心设计的题目，从依恋、关怀、信任三个维度分析您的感情。</p>
+                <br>
+                <p><strong>答题须知：</strong></p>
+                <ul style="margin-left: 20px; margin-bottom: 20px;">
+                    <li>请根据对特定对象的真实感受作答</li>
+                    <li>每题选择一个最符合您当前状态的选项</li>
+                    <li>答案没有对错之分，请诚实选择</li>
+                    <li>完成所有题目后将生成详细的测评报告</li>
+                </ul>
+                <div style="text-align: center;">
+                    <button id="start" class="btn btn-primary">开始答题</button>
+                </div>
+            </div>
+
+            <!-- 答题部分 -->
+            <div id="quiz" class="section hidden">
+                <div class="progress">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                <div id="progressText" class="progress-text">进度：0/15</div>
+                <div class="progress-stats">
+                    <span>已完成：<span id="completedCount">0</span>题</span>
+                    <span>剩余：<span id="remainingCount">15</span>题</span>
+                </div>
+                
+                <!-- 题目导航点 -->
+                <div class="question-nav" id="questionNav"></div>
+                
+                <h3 id="question"></h3>
+                <div id="options"></div>
+                
+                <!-- 每题下方都有返回按钮 -->
+                <div class="button-group">
+                    <button id="prev" class="btn btn-secondary">⬅️ 返回上一题</button>
+                    <button id="next" class="btn btn-primary hidden">下一题 ➡️</button>
+                    <button id="submit" class="btn btn-primary hidden">📊 提交结果</button>
+                </div>
+                
+                <div id="autoAdvance" class="auto-advance hidden">
+                    ✨ 已选择，即将自动跳转下一题...
+                </div>
+            </div>
+
+            <!-- 结果部分 -->
+            <div id="result" class="section hidden">
+                <h3>🎯 你的测评结果</h3>
+                
+                <!-- 可视化指数展示 -->
+                <div class="score-visualization">
+                    <div class="score-item">
+                        <span class="score-icon">💕</span>
+                        <div class="score-circle">
+                            <svg width="100" height="100">
+                                <circle cx="50" cy="50" r="45" class="score-circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="score-circle-progress" 
+                                        id="totalScoreCircle" stroke="#667eea"
+                                        stroke-dasharray="282.743" stroke-dashoffset="282.743"></circle>
+                            </svg>
+                            <div class="score-text" id="totalScorePercent">0%</div>
+                        </div>
+                        <div class="score-label">总体指数</div>
+                        <div class="score-value"><span id="totalScore">0</span>/60</div>
+                    </div>
+                    
+                    <div class="score-item">
+                        <span class="score-icon">💝</span>
+                        <div class="score-circle">
+                            <svg width="100" height="100">
+                                <circle cx="50" cy="50" r="45" class="score-circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="score-circle-progress" 
+                                        id="attachmentCircle" stroke="#e74c3c"
+                                        stroke-dasharray="282.743" stroke-dashoffset="282.743"></circle>
+                            </svg>
+                            <div class="score-text" id="attachmentPercent">0%</div>
+                        </div>
+                        <div class="score-label">依恋维度</div>
+                        <div class="score-value"><span id="attachment">0</span>/12</div>
+                    </div>
+                    
+                    <div class="score-item">
+                        <span class="score-icon">🤗</span>
+                        <div class="score-circle">
+                            <svg width="100" height="100">
+                                <circle cx="50" cy="50" r="45" class="score-circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="score-circle-progress" 
+                                        id="careCircle" stroke="#27ae60"
+                                        stroke-dasharray="282.743" stroke-dashoffset="282.743"></circle>
+                            </svg>
+                            <div class="score-text" id="carePercent">0%</div>
+                        </div>
+                        <div class="score-label">关怀维度</div>
+                        <div class="score-value"><span id="care">0</span>/20</div>
+                    </div>
+                    
+                    <div class="score-item">
+                        <span class="score-icon">🔐</span>
+                        <div class="score-circle">
+                            <svg width="100" height="100">
+                                <circle cx="50" cy="50" r="45" class="score-circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="score-circle-progress" 
+                                        id="trustCircle" stroke="#4096ff"
+                                        stroke-dasharray="282.743" stroke-dashoffset="282.743"></circle>
+                            </svg>
+                            <div class="score-text" id="trustPercent">0%</div>
+                        </div>
+                        <div class="score-label">信任维度</div>
+                        <div class="score-value"><span id="trust">0</span>/16</div>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>📈 总体得分</h4>
+                    <p class="score-range" id="resultLevel"></p>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>📝 结果详细解读</h4>
+                    <p id="resultDesc"></p>
+                </div>
+                
+                <h4>🎭 维度详细解析</h4>
+                
+                <div class="detail-card">
+                    <h4>💝 依恋维度</h4>
+                    <p id="attachmentDesc"></p>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🤗 关怀维度</h4>
+                    <p id="careDesc"></p>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🔐 信任与展露维度</h4>
+                    <p id="trustDesc"></p>
+                </div>
+                
+                <h4>💡 爱情心理学专家建议</h4>
+                <div class="expert-tip" id="attachmentTip"></div>
+                <div class="expert-tip" id="careTip"></div>
+                <div class="expert-tip" id="trustTip"></div>
+                
+                <div class="button-group">
+                    <button id="restart" class="btn btn-secondary">🔄 重新测评</button>
+                    <a href="https://你的私域链接地址" target="_blank" class="btn btn-service">💬 1对1服务</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 题目数据
+        const questions = [
+            { q: "1. 取得成就时，多想第一时间与TA分享？", opt: ["几乎不想(1分)", "偶尔会想(2分)", "经常会想(3分)", "迫不及待(4分)"], dim: "other" },
+            { q: "2. TA情绪低落时，你的反应是？", opt: ["觉得是TA的事(1分)", "礼貌关心(2分)", "主动安慰(3分)", "心疼并想办法让TA快乐(4分)"], dim: "care" },
+            { q: "3. 愿意向TA透露内心秘密的程度？", opt: ["几乎不透露(1分)", "只说表面(2分)", "分享较多经历(3分)", "分享最深秘密(4分)"], dim: "trust" },
+            { q: "4. 孤独/遇到困难时，多需要TA的陪伴？", opt: ["几乎不需要(1分)", "偶尔需要(2分)", "经常需要(3分)", "第一时间想找TA(4分)"], dim: "attachment" },
+            { q: "5. 能接受TA缺点的程度？", opt: ["几乎不能(1分)", "接受小缺点(2分)", "接受大多数(3分)", "缺点也觉得可爱(4分)"], dim: "care" },
+            { q: "6. 对TA的信任程度？", opt: ["保持警惕(1分)", "有保留(2分)", "比较信任(3分)", "完全信任(4分)"], dim: "trust" },
+            { q: "7. 想象TA与别人亲密时，感受是？", opt: ["完全不在意(1分)", "有点不舒服(2分)", "嫉妒不安(3分)", "无法忍受(4分)"], dim: "attachment" },
+            { q: "8. 为TA付出的意愿？", opt: ["很少付出(1分)", "适度付出(2分)", "付出较多时间精力(3分)", "牺牲自身利益(4分)"], dim: "care" },
+            { q: "9. 对TA的包容程度？", opt: ["容易生气(1分)", "容忍小错误(2分)", "比较宽容(3分)", "极度包容(4分)"], dim: "care" },
+            { q: "10. 规划未来时考虑TA的程度？", opt: ["很少考虑(1分)", "偶尔想到(2分)", "经常纳入计划(3分)", "无法想象没有TA(4分)"], dim: "other" },
+            { q: "11. 关注TA需求的程度？", opt: ["关注自己(1分)", "部分关注(2分)", "经常满足(3分)", "优先考虑TA需求(4分)"], dim: "care" },
+            { q: "12. 与TA分离时的感受？", opt: ["没感觉(1分)", "偶尔想念(2分)", "经常想念(3分)", "痛苦度日如年(4分)"], dim: "attachment" },
+            { q: "13. 在TA面前表现真实自我的程度？", opt: ["只展现最好一面(1分)", "大部分展现好的(2分)", "表现大部分真实(3分)", "完全做自己(4分)"], dim: "trust" },
+            { q: "14. 理解TA内心世界的程度？", opt: ["了解表面(1分)", "了解部分特点(2分)", "理解思维价值观(3分)", "深刻理解情感需求(4分)"], dim: "trust" },
+            { q: "15. 对这段感情的承诺感？", opt: ["顺其自然(1分)", "保持现状(2分)", "希望稳定发展(3分)", "愿意承诺并努力(4分)"], dim: "other" }
+        ];
+        
+        // 全局变量
+        let currentQ = 0;
+        const answers = new Array(15).fill(null);
+        const totalQ = 15;
+        
+        // DOM元素
+        const intro = document.getElementById('intro');
+        const quiz = document.getElementById('quiz');
+        const result = document.getElementById('result');
+        const startBtn = document.getElementById('start');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const submitBtn = document.getElementById('submit');
+        const restartBtn = document.getElementById('restart');
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const completedCountEl = document.getElementById('completedCount');
+        const remainingCountEl = document.getElementById('remainingCount');
+        const questionNavEl = document.getElementById('questionNav');
+        const autoAdvanceEl = document.getElementById('autoAdvance');
+        const totalScoreEl = document.getElementById('totalScore');
+        const resultLevelEl = document.getElementById('resultLevel');
+        const resultDescEl = document.getElementById('resultDesc');
+        const attachmentEl = document.getElementById('attachment');
+        const attachmentDescEl = document.getElementById('attachmentDesc');
+        const careEl = document.getElementById('care');
+        const careDescEl = document.getElementById('careDesc');
+        const trustEl = document.getElementById('trust');
+        const trustDescEl = document.getElementById('trustDesc');
+        const attachmentTipEl = document.getElementById('attachmentTip');
+        const careTipEl = document.getElementById('careTip');
+        const trustTipEl = document.getElementById('trustTip');
+        
+        // 自动跳转计时器
+        let autoAdvanceTimer = null;
+        
+        // 事件监听器
+        startBtn.addEventListener('click', startQuiz);
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        submitBtn.addEventListener('click', calcResult);
+        restartBtn.addEventListener('click', restart);
+        
+        // 开始测评
+        function startQuiz() {
+            intro.classList.add('hidden');
+            quiz.classList.remove('hidden');
+            quiz.classList.add('fade-in');
+            initQuestionNav();
+            loadQ(currentQ);
+            updateProgress();
+        }
+        
+        // 上一题
+        function prevQuestion() {
+            if (currentQ > 0) {
+                currentQ--;
+                loadQ(currentQ);
+                updateProgress();
+            }
+        }
+        
+        // 下一题
+        function nextQuestion() {
+            if (answers[currentQ] === null) {
+                showNotification('请选择一个选项！');
+                return;
+            }
+            if (currentQ < totalQ - 1) {
+                currentQ++;
+                loadQ(currentQ);
+                updateProgress();
+            }
+        }
+        
+        // 加载题目
+        function loadQ(index) {
+            const q = questions[index];
+            questionEl.textContent = q.q;
+            optionsEl.innerHTML = '';
+            
+            q.opt.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = `option ${answers[index] === i ? 'selected' : ''}`;
+                div.textContent = opt;
+                div.addEventListener('click', () => selectOption(div, i));
+                optionsEl.appendChild(div);
+            });
+            
+            updateButtons();
+            
+            // 添加翻页动画
+            const quizSection = document.querySelector('#quiz');
+            quizSection.classList.remove('slide-out-left');
+            quizSection.classList.add('page-transition');
+            
+            setTimeout(() => {
+                quizSection.classList.remove('page-transition');
+            }, 600);
+        }
+        
+        // 选择选项
+        function selectOption(element, index) {
+            document.querySelectorAll('.option').forEach(d => d.classList.remove('selected'));
+            element.classList.add('selected');
+            answers[currentQ] = index;
+            
+            // 清除之前的计时器
+            if (autoAdvanceTimer) {
+                clearTimeout(autoAdvanceTimer);
+            }
+            
+            // 如果不是最后一题，自动跳转下一题
+            if (currentQ < totalQ - 1) {
+                // 显示自动跳转提示
+                autoAdvanceEl.classList.remove('hidden');
+                autoAdvanceEl.textContent = '✨ 已选择，即将跳转...';
+                
+                // 0.8秒后自动跳转（更快）
+                autoAdvanceTimer = setTimeout(() => {
+                    // 添加滑出动画
+                    const currentSection = document.querySelector('#quiz');
+                    currentSection.classList.add('slide-out-left');
+                    
+                    setTimeout(() => {
+                        currentQ++;
+                        loadQ(currentQ);
+                        updateProgress();
+                        autoAdvanceEl.classList.add('hidden');
+                    }, 300);
+                }, 800);
+            } else {
+                // 最后一题，显示提交按钮
+                autoAdvanceEl.classList.remove('hidden');
+                autoAdvanceEl.textContent = '✨ 最后一题，请点击提交查看结果';
+                updateButtons();
+            }
+            
+            updateProgress();
+            updateQuestionNav();
+        }
+        
+        // 更新按钮显示
+        function updateButtons() {
+            prevBtn.classList.toggle('hidden', currentQ === 0);
+            nextBtn.classList.toggle('hidden', true); // 默认隐藏，通过自动跳转
+            submitBtn.classList.toggle('hidden', currentQ !== totalQ - 1 || answers[currentQ] === null);
+        }
+        
+        // 更新进度
+        function updateProgress() {
+            const answered = answers.filter(a => a !== null).length;
+            const percent = (answered / totalQ) * 100;
+            progressBar.style.width = `${percent}%`;
+            progressText.textContent = `进度：${answered}/${totalQ}`;
+            completedCountEl.textContent = answered;
+            remainingCountEl.textContent = totalQ - answered;
+        }
+        
+        // 初始化题目导航
+        function initQuestionNav() {
+            questionNavEl.innerHTML = '';
+            for (let i = 0; i < totalQ; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'nav-dot';
+                dot.addEventListener('click', () => {
+                    if (answers[currentQ] !== null) {
+                        currentQ = i;
+                        loadQ(currentQ);
+                        updateProgress();
+                        updateQuestionNav();
+                        autoAdvanceEl.classList.add('hidden');
+                    }
+                });
+                questionNavEl.appendChild(dot);
+            }
+        }
+        
+        // 更新题目导航
+        function updateQuestionNav() {
+            const dots = questionNavEl.querySelectorAll('.nav-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active', 'completed');
+                if (index === currentQ) {
+                    dot.classList.add('active');
+                } else if (answers[index] !== null) {
+                    dot.classList.add('completed');
+                }
+            });
+        }
+        
+        // 显示通知
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #ff4d4f;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                z-index: 1000;
+                animation: slideDown 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // 计算结果
+        function calcResult() {
+            if (answers.some(a => a === null)) {
+                showNotification('请完成所有题目！');
+                return;
+            }
+            
+            // 分数计算
+            let total = 0;
+            let attachment = 0;
+            let care = 0;
+            let trust = 0;
+            
+            answers.forEach((i, idx) => {
+                const score = i + 1;
+                total += score;
+                const dim = questions[idx].dim;
+                if (dim === 'attachment') attachment += score;
+                if (dim === 'care') care += score;
+                if (dim === 'trust') trust += score;
+            });
+            
+            // 总分等级与解读
+            let resultLevel, resultDesc;
+            if (total >= 51) {
+                resultLevel = "🔥 深度挚爱（情感成熟且坚定）";
+                resultDesc = `你对TA的感情已达到深度挚爱的水平，在依恋、关怀、信任三大维度均有高质量表现。你会本能地将TA纳入未来规划，真心接纳其全部优缺点，愿意为关系付出且不迷失自我。这种情感既包含强烈的亲密感，又有稳定的承诺感，是成熟爱情的典型特征。`;
+            } else if (total >= 36) {
+                resultLevel = "💖 真挚喜爱（有明确好感且愿意投入）";
+                resultDesc = `你对TA的感情属于真挚喜爱，已经超越了普通好感。你会主动关心TA的状态，愿意分享自己的生活，在重要时刻会想到对方。但在深度依恋或完全展露自我方面还有提升空间，情感中仍保留着一定的自我边界，关系有进一步深化的潜力。`;
+            } else {
+                resultLevel = "💚 基础好感（欣赏为主，情感投入较浅）";
+                resultDesc = `你对TA更多是基础层面的好感，主要源于对其优点的欣赏。情感投入相对有限，在依恋需求、主动关怀和自我展露上都较为克制，更偏向朋友式的相处模式。若想深化关系，可尝试逐步增加情感互动和自我分享的深度。`;
+            }
+            
+            // 维度解析
+            let attachmentDesc, careDesc, trustDesc;
+            
+            // 依恋维度
+            if (attachment >= 10) {
+                attachmentDesc = "高度依恋：对方是你情绪寄托的核心，开心或难过时都会第一时间想到TA，分离时容易产生焦虑感，对关系的稳定性需求较高。";
+                attachmentTipEl.textContent = "💡 依恋平衡建议：保持情感联结的同时，培养独立的兴趣爱好和社交圈，避免过度依赖导致对方压力，健康的关系需要适度的个人空间。";
+            } else if (attachment >= 7) {
+                attachmentDesc = "适度依恋：重要时刻会渴望TA的陪伴和支持，但也能保持独立自处的能力，不会因对方的缺席而过度影响自身状态，依恋程度较为健康。";
+                attachmentTipEl.textContent = "💡 依恋维持建议：继续保持现有平衡，在需要时主动表达陪伴需求，同时尊重对方的个人节奏，让依恋成为关系的加分项而非负担。";
+            } else {
+                attachmentDesc = "低依恋：情感边界清晰，对陪伴的需求较低，更习惯独立处理自己的情绪和问题。即使没有TA的参与，也能保持稳定的生活状态。";
+                attachmentTipEl.textContent = "💡 依恋深化建议：若想拉近关系，可尝试主动向对方表达脆弱或需求，适当暴露依赖感，让对方感受到被需要，促进情感联结的建立。";
+            }
+            
+            // 关怀维度
+            if (care >= 16) {
+                careDesc = "无私关怀：会本能地优先考虑TA的需求，主动关注其情绪变化，愿意花费时间和精力为TA付出，甚至在必要时牺牲自身利益，关怀表现极具诚意。";
+                careTipEl.textContent = "💡 关怀适度建议：保持无私关怀的同时，记得兼顾自己的需求，避免过度付出导致心理失衡。健康的关系是双向付出，而非单方面的妥协。";
+            } else if (care >= 11) {
+                careDesc = "理性关怀：会真心关心TA的状态，在对方需要时愿意提供帮助，但会保持自身的节奏和边界，不会因关怀对方而忽略自己的生活，关怀方式较为理性。";
+                careTipEl.textContent = "💡 关怀提升建议：可尝试更主动地关注TA的潜在需求，偶尔制造小惊喜或贴心举动，让关怀更有温度，进一步拉近彼此距离。";
+            } else {
+                careDesc = "浅层关怀：更多关注自身感受，对TA的需求敏感度较低，较少主动付出关怀，即使关心也多停留在表面，缺乏深度投入。";
+                careTipEl.textContent = "💡 关怀培养建议：从日常小事入手，比如主动询问TA的状态、记住TA的喜好，逐步培养主动关怀的意识，让对方感受到你的在意。";
+            }
+            
+            // 信任与展露维度
+            if (trust >= 13) {
+                trustDesc = "完全信任：对TA没有防备心理，愿意分享自己的深层秘密和真实想法，在TA面前能完全展露自我，不刻意伪装，信任程度极高。";
+                trustTipEl.textContent = "💡 信任保鲜建议：保持完全信任的同时，尊重彼此的隐私边界。信任是双向的，可引导对方也适度展露自我，让关系在坦诚中持续升温。";
+            } else if (trust >= 9) {
+                trustDesc = "适度信任：会与TA分享重要的生活经历和想法，但会保留部分隐私和深层秘密，信任建立在逐步了解的基础上，节奏较为稳妥。";
+                trustTipEl.textContent = "💡 信任深化建议：可根据关系进展，逐步增加自我展露的深度，通过坦诚沟通减少顾虑，让信任在互动中自然升级。";
+            } else {
+                trustDesc = "谨慎信任：对TA保持一定的防备心理，仅分享表面的生活信息，很少暴露真实想法或深层秘密，信任建立较为缓慢。";
+                trustTipEl.textContent = "💡 信任建立建议：从分享小事开始，逐步观察TA的反应和态度，通过一次次正向互动积累信任，慢慢放下防备，让关系更具亲密感。";
+            }
+            
+            // 显示结果
+            totalScoreEl.textContent = total;
+            resultLevelEl.textContent = resultLevel;
+            resultDescEl.textContent = resultDesc;
+            attachmentEl.textContent = attachment;
+            attachmentDescEl.textContent = attachmentDesc;
+            careEl.textContent = care;
+            careDescEl.textContent = careDesc;
+            trustEl.textContent = trust;
+            trustDescEl.textContent = trustDesc;
+            
+            // 计算百分比并更新可视化
+            updateScoreCircles(total, attachment, care, trust);
+            
+            quiz.classList.add('hidden');
+            result.classList.remove('hidden');
+            result.classList.add('fade-in');
+        }
+        
+        // 更新可视化圆圈
+        function updateScoreCircles(total, attachment, care, trust) {
+            // 总分圆圈
+            const totalPercent = (total / 60) * 100;
+            const totalCircle = document.getElementById('totalScoreCircle');
+            const totalScorePercentEl = document.getElementById('totalScorePercent');
+            animateCircle(totalCircle, totalPercent, totalScorePercentEl);
+            
+            // 依恋维度圆圈
+            const attachmentPercent = (attachment / 12) * 100;
+            const attachmentCircle = document.getElementById('attachmentCircle');
+            const attachmentPercentEl = document.getElementById('attachmentPercent');
+            animateCircle(attachmentCircle, attachmentPercent, attachmentPercentEl);
+            
+            // 关怀维度圆圈
+            const carePercent = (care / 20) * 100;
+            const careCircle = document.getElementById('careCircle');
+            const carePercentEl = document.getElementById('carePercent');
+            animateCircle(careCircle, carePercent, carePercentEl);
+            
+            // 信任维度圆圈
+            const trustPercent = (trust / 16) * 100;
+            const trustCircle = document.getElementById('trustCircle');
+            const trustPercentEl = document.getElementById('trustPercent');
+            animateCircle(trustCircle, trustPercent, trustPercentEl);
+        }
+        
+        // 圆圈动画
+        function animateCircle(circle, percent, textElement) {
+            const circumference = 2 * Math.PI * 45; // 半径为45
+            const offset = circumference - (percent / 100) * circumference;
+            
+            // 设置初始状态
+            circle.style.strokeDashoffset = circumference;
+            
+            // 延迟动画以创造视觉效果
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+                
+                // 同时更新百分比文本
+                let currentPercent = 0;
+                const increment = percent / 50; // 分50步完成
+                const timer = setInterval(() => {
+                    currentPercent += increment;
+                    if (currentPercent >= percent) {
+                        currentPercent = percent;
+                        clearInterval(timer);
+                    }
+                    textElement.textContent = Math.round(currentPercent) + '%';
+                }, 30);
+            }, 100);
+        }
+        
+        // 重新测评
+        function restart() {
+            currentQ = 0;
+            answers.fill(null);
+            result.classList.add('hidden');
+            intro.classList.remove('hidden');
+            intro.classList.add('fade-in');
+            progressBar.style.width = '0%';
+            progressText.textContent = '进度：0/15';
+            autoAdvanceEl.classList.add('hidden');
+            
+            // 清除计时器
+            if (autoAdvanceTimer) {
+                clearTimeout(autoAdvanceTimer);
+                autoAdvanceTimer = null;
+            }
+        }
+        
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('心理测评系统已就绪');
+        });
+    </script>
+</body>
+</html>
